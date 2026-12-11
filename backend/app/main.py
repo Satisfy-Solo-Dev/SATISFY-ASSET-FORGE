@@ -1,24 +1,28 @@
 
 from fastapi import FastAPI
 
+from app.api.router import api_router
+from app.core.config import settings
+
 app = FastAPI(
-    title="SATISFY ASSET FORGE API",
-    description="Backend API for AI-powered 3D asset generation.",
-    version="0.1.0",
+    title=settings.APP_NAME,
+    version=settings.APP_VERSION,
+    debug=settings.DEBUG,
 )
 
 @app.get("/")
 async def root():
     return {
-        "name": "SATISFY ASSET FORGE",
-        "service": "backend-api",
+        "name": settings.APP_NAME,
         "status": "online",
-        "version": "0.1.0",
+        "version": settings.APP_VERSION,
     }
 
 @app.get("/health")
 async def health():
-    return {
-        "ok": True,
-        "service": "satisfy-backend",
-    }
+    return {"ok": True}
+
+app.include_router(
+    api_router,
+    prefix=settings.API_PREFIX,
+)
